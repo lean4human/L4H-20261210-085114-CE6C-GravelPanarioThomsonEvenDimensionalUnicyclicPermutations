@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive even integer and let $Q\\in\\mathbb{F}_2[X]$ be any irreducible polynomial of degree $n$.",
+      "id": "positive-even-dimension",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → Even n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $Q\\in\\mathbb{F}_2[X]$ be any irreducible polynomial of degree $n$. Put $K=\\mathbb{F}_2[X]/(Q)$.",
+      "id": "irreducible-binary-modulus-and-quotient",
+      "lean_fragment": "∀ (Q : Polynomial (ZMod 2)), Irreducible Q → Q.natDegree = n →\n      ∀ (β : AdjoinRoot Q),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient map sends $a=(a_0,\\ldots,a_{n-1})\\in\\mathbb{F}_2^n$ to the class of $\\sum_{i=0}^{n-1}a_iX^i$ in $K$. It identifies the paper's perturbation vector $b$ with $\\beta$ and takes each round $\\sigma_k$ to $s_k$. All perturbations, including $\\beta=0$, are allowed.",
+      "id": "coefficient-bijection-and-common-perturbation",
+      "lean_fragment": "∀ (β : AdjoinRoot Q),\n        let s := GravelPanarioThomson.composeRounds Q n β n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$",
+      "id": "positive-round-exponent",
+      "lean_fragment": "(x + β) ^ ((2 : ℕ) ^ n - (2 : ℕ) ^ k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$\nThe conjecture asserts that $s$ has no cycle of length $2^n$.",
+      "id": "composition-order",
+      "lean_fragment": "    (fun x => x)\n    (fun k previous x => GravelPanarioThomson.roundMap Q n β k (previous x))\n    m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$K$ 有 $2^n$ 个元素，且 $s$ 是置换。因此，$s$ 存在长度为 $2^n$ 的循环，当且仅当存在 $x\\in K$，使对每个 $y\\in K$，都存在满足 $0\\le j<2^n$ 的整数 $j$，使得 $s^j(x)=y$。这里 $s^j$ 表示迭代 $j$ 次。",
+      "id": "full-cycle-criterion",
+      "lean_fragment": "∃ x : AdjoinRoot Q, ∀ y : AdjoinRoot Q,\n          ∃ j : ℕ, j < (2 : ℕ) ^ n ∧ Function.iterate s j x = y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $s$ has no cycle of length $2^n$.",
+      "id": "negated-full-cycle",
+      "lean_fragment": "¬ ∃ x : AdjoinRoot Q, ∀ y : AdjoinRoot Q,\n          ∃ j : ℕ, j < (2 : ℕ) ^ n ∧ Function.iterate s j x = y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-865122cb2280a05b526e82be183f43cc51cc53a8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the original even-dimensional conjecture using the binary polynomial quotient, the prescribed round order and a bounded orbit criterion for a full cycle.",
+      "credit": "Claude Gravel, Daniel Panario and David Thomson proposed the conjecture in Unicyclic strong permutations. The Trureturing dossier later recorded a written argument covering the conjecture in its third preprint version.",
+      "motivation": "The authors’ finite searches found no full cycle for the prescribed composition in even dimensions. The conjecture asks whether this pattern holds uniformly for every allowed modulus and perturbation.",
+      "statement": "Let $n$ be any positive even integer and let $Q\\in\\mathbb{F}_2[X]$ be any irreducible polynomial of degree $n$. Put $K=\\mathbb{F}_2[X]/(Q)$. For an arbitrary $\\beta\\in K$, use the same $\\beta$ in every round and define\n$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$\nThe conjecture asserts that $s$ has no cycle of length $2^n$.",
+      "title": "Gravel–Panario–Thomson Conjecture 1 on full cycles in even-dimensional compositions"
+    },
+    "zh": {
+      "contribution": "Lean 命题用二元多项式商域、规定的轮作用顺序和有界轨道判据表达原作者的偶数维猜想。",
+      "credit": "Claude Gravel、Daniel Panario 和 David Thomson 在《Unicyclic strong permutations》中提出该猜想。Trureturing 档案随后记录了覆盖第三版预印本完整猜想的书面论证。",
+      "motivation": "论文的有限搜索发现，规定的复合置换在偶数维时没有全长循环。原猜想问，这一现象是否对所有允许的模多项式和扰动都成立。",
+      "statement": "设 $n$ 为任意正偶数，$Q\\in\\mathbb{F}_2[X]$ 为任意 $n$ 次不可约多项式，并令 $K=\\mathbb{F}_2[X]/(Q)$。任取 $\\beta\\in K$，每一轮均使用同一个 $\\beta$，定义\n$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$\n猜想断言，$s$ 不含长度为 $2^n$ 的循环。",
+      "title": "Gravel–Panario–Thomson 猜想 1（偶数维复合置换的全长循环）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085114-CE6C-GravelPanarioThomsonEvenDimensionalUnicyclicPermutations",
+  "review_scope": {
+    "boundary_cases": "Dimension two and zero perturbation are included. At a zero translated input each legal exponent is positive. The orbit bound includes step zero for the starting point.",
+    "correspondence": {
+      "conclusion": "The prescribed composition has no orbit visiting all of the quotient elements in one cycle.",
+      "correspondence": "The coefficient bijection conjugates the vector and quotient rounds in the prescribed order. A full-length cycle in a finite permutation is equivalent to one starting point reaching every field element in fewer steps than the field cardinality.",
+      "definitions": "A degree-bounded polynomial remainder identifies each binary coefficient vector with one quotient element. A round adds the common perturbation and takes the designated positive power.",
+      "hypotheses": "Choose any positive even dimension, any irreducible binary polynomial of that degree and any element of its quotient as the common perturbation.",
+      "reviewer": "site-review-wiRDjjzrSibP3YLI2D5-WzN76XQMuzryp-gy4XezQy8",
+      "scope": "The target covers all parameters of the even-dimensional conjecture and the full-cycle property in Definition One. The odd-dimensional counting conjecture and the two strength requirements are separately stated in the paper.",
+      "source_statement": "Conjecture One in Section Four point One of the third arXiv version says that the construction in Equation Three cannot yield a full cycle in positive even dimension."
+    },
+    "dependencies": "The Lean statement imports Mathlib. The correspondence uses polynomial remainders, finite-field power permutations and the cycle description of finite permutation orbits. The written proof is credited separately.",
+    "domains": "Dimensions, round indices and iteration lengths are natural numbers. The modulus is over the field with two elements. The perturbation, round inputs and all orbit points are elements of its polynomial quotient.",
+    "nonvacuity": "The irreducible binary polynomial X squared plus X plus one gives an admissible quotient in dimension two. Its zero class is already an admissible choice of perturbation.",
+    "preparer": "site-publication-865122cb2280a05b526e82be183f43cc51cc53a8",
+    "reviewer": "site-review-wiRDjjzrSibP3YLI2D5-WzN76XQMuzryp-gy4XezQy8",
+    "source_sha256": "ddee4f335f48fa35158356002428c2f22b8948aa9449e0fcb3a76d81553812f8",
+    "target_digest": "95ce2e64724e98614e72659dddd0527ecd0ff66cb5edaefa5327139a0213fd69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude Gravel",
+      "Daniel Panario",
+      "David Thomson"
+    ],
+    "locator": "§4.1, Conjecture 1, printed p. 12 (PDF p. 12).",
+    "path": "README.md",
+    "prior_credit": "Gravel, Panario and Thomson define the composition in §2.1 and state Conjecture 1 in §4.1 after reporting a finite search. The TrureTuring dossier at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 records a written proof for all parameters of the v3 conjecture.",
+    "revision": "865122cb2280a05b526e82be183f43cc51cc53a8",
+    "sha256": "ddee4f335f48fa35158356002428c2f22b8948aa9449e0fcb3a76d81553812f8"
+  },
+  "source_digest": "ddee4f335f48fa35158356002428c2f22b8948aa9449e0fcb3a76d81553812f8",
+  "sources": {
+    "README.md": {
+      "sha256": "ddee4f335f48fa35158356002428c2f22b8948aa9449e0fcb3a76d81553812f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Round k in the quotient presentation of the binary field. -/\nnoncomputable def GravelPanarioThomson.roundMap\n    (Q : Polynomial (ZMod 2)) (n : ℕ) (β : AdjoinRoot Q) (k : ℕ)\n    (x : AdjoinRoot Q) : AdjoinRoot Q :=\n  (x + β) ^ ((2 : ℕ) ^ n - (2 : ℕ) ^ k - 1)\n\n/-- Compose the first m rounds, with round zero applied first. -/\nnoncomputable def GravelPanarioThomson.composeRounds\n    (Q : Polynomial (ZMod 2)) (n : ℕ) (β : AdjoinRoot Q) (m : ℕ) :\n    AdjoinRoot Q → AdjoinRoot Q :=\n  Nat.rec (motive := fun _ => AdjoinRoot Q → AdjoinRoot Q)\n    (fun x => x)\n    (fun k previous x => GravelPanarioThomson.roundMap Q n β k (previous x))\n    m\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → Even n →\n    ∀ (Q : Polynomial (ZMod 2)), Irreducible Q → Q.natDegree = n →\n      ∀ (β : AdjoinRoot Q),\n        let s := GravelPanarioThomson.composeRounds Q n β n\n        ¬ ∃ x : AdjoinRoot Q, ∀ y : AdjoinRoot Q,\n          ∃ j : ℕ, j < (2 : ℕ) ^ n ∧ Function.iterate s j x = y\n",
+    "state": "preparing",
+    "target_digest": "95ce2e64724e98614e72659dddd0527ecd0ff66cb5edaefa5327139a0213fd69"
+  },
+  "target_id": "proposition"
+}
