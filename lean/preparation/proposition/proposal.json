@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive even integer",
+      "id": "dimension",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → Even n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $Q\\in\\mathbb{F}_2[X]$ be any irreducible polynomial of degree $n$. Put $K=\\mathbb{F}_2[X]/(Q)$.",
+      "id": "irreducible-modulus",
+      "lean_fragment": "∀ (Q : Polynomial (ZMod 2)), Irreducible Q → Q.natDegree = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient map sends $a=(a_0,\\ldots,a_{n-1})\\in\\mathbb{F}_2^n$ to the class of $\\sum_{i=0}^{n-1}a_iX^i$ in $K$. It identifies the paper's perturbation vector $b$ with $\\beta$ and takes each round $\\sigma_k$ to $s_k$.",
+      "id": "coefficient-field",
+      "lean_fragment": "(x : AdjoinRoot Q) : AdjoinRoot Q :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an arbitrary $\\beta\\in K$, use the same $\\beta$ in every round",
+      "id": "common-perturbation",
+      "lean_fragment": "∀ (β : AdjoinRoot Q),\n        let s := GravelPanarioThomson.composeRounds Q n β n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define\n$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$",
+      "id": "round-exponent",
+      "lean_fragment": "(x + β) ^ ((2 : ℕ) ^ n - (2 : ℕ) ^ k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$\nThe conjecture asserts that $s$ has no cycle of length $2^n$.",
+      "id": "composition-order",
+      "lean_fragment": "Nat.rec (motive := fun _ => AdjoinRoot Q → AdjoinRoot Q)\n    (fun x => x)\n    (fun k previous x => GravelPanarioThomson.roundMap Q n β k (previous x))\n    m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $s$ has no cycle of length $2^n$.",
+      "id": "no-full-cycle",
+      "lean_fragment": "¬ ∃ x : AdjoinRoot Q, ∀ y : AdjoinRoot Q,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $K$ has $2^n$ elements and $s$ is a permutation. A cycle of length $2^n$ would therefore cover all of $K$. Equivalently, it would provide a point $x\\in K$ such that for every $y\\in K$ there is an integer $j$ with $0\\le j<2^n$ and $s^j(x)=y$, where $s^j$ denotes $j$ iterations.",
+      "id": "bounded-orbit",
+      "lean_fragment": "∃ j : ℕ, j < (2 : ℕ) ^ n ∧\n            Nat.rec (motive := fun _ => AdjoinRoot Q) x (fun _ previous => s previous) j = y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3c9ed18b0c8a2bbd1ba72a4213a781cc5e72df41",
+  "reading": {
+    "en": {
+      "contribution": "The target formulates Conjecture 1 over the binary polynomial quotient field. It quantifies over every irreducible modulus of the prescribed degree and every common perturbation, and expresses the cycle condition through bounded orbit coverage.",
+      "credit": "Claude Gravel, Daniel Panario and David Thomson posed Conjecture 1 in the version 3 preprint. The fixed Trureturing dossier records a later written proof for all these parameters.",
+      "motivation": "The paper's finite search raised a question about the cycle structure of a prescribed family of binary-field permutations. The conjecture asks for uniform exclusion of a full cycle in positive even dimension.",
+      "statement": "Let $n$ be any positive even integer and let $Q\\in\\mathbb{F}_2[X]$ be any irreducible polynomial of degree $n$. Put $K=\\mathbb{F}_2[X]/(Q)$. For an arbitrary $\\beta\\in K$, use the same $\\beta$ in every round and define\n$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$\nThe conjecture asserts that $s$ has no cycle of length $2^n$.",
+      "title": "Gravel–Panario–Thomson Conjecture 1 on full cycles in even-dimensional compositions"
+    },
+    "zh": {
+      "contribution": "目标在二元多项式商域上表达猜想 1，覆盖指定次数的全部不可约模和全部共同扰动。全长循环用有界轨道覆盖刻画。",
+      "credit": "Claude Gravel、Daniel Panario 与 David Thomson 在第三版预印本中提出猜想 1。固定提交中的 Trureturing 档案记录了覆盖全部参数的后续书面证明。",
+      "motivation": "论文通过有限搜索观察到所构造的二元域复合置换在偶数维缺少全长循环，并提出统一排除全部正偶数维全长循环的猜想。",
+      "statement": "设 $n$ 为任意正偶数，$Q\\in\\mathbb{F}_2[X]$ 为任意 $n$ 次不可约多项式，并令 $K=\\mathbb{F}_2[X]/(Q)$。任取 $\\beta\\in K$，每一轮均使用同一个 $\\beta$，定义\n$$\ns_k(x)=(x+\\beta)^{2^n-2^k-1}\\quad (0\\le k<n),\\qquad\ns=s_{n-1}\\circ\\cdots\\circ s_0 .\n$$\n猜想断言，$s$ 不含长度为 $2^n$ 的循环。",
+      "title": "Gravel–Panario–Thomson 猜想 1（偶数维复合置换的全长循环）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085114-CE6C-GravelPanarioThomsonEvenDimensionalUnicyclicPermutations",
+  "review_scope": {
+    "boundary_cases": "涵盖 n=2、β=0、x+β=0 和 j=0。轮索引从 0 至 n−1，指数在此区间为正，轨道索引从 0 至 2^n−1。",
+    "correspondence": {
+      "conclusion": "不存在长度为 2^n 的循环。目标等价地否定存在一点，其第 0 至第 2^n−1 次迭代覆盖整个商域。",
+      "correspondence": "系数双射保持轨道和循环。前 m 轮递推从恒等映射起步，每步在现有输出上施加下一轮。迭代递推从 x 起步，每步应用整个复合 s，恰得 s^j(x)。",
+      "definitions": "第 1 节定义 1 的性质 P2 要求一个全域循环。第 2.1 节式 (3) 给出从第零轮开始的有序复合，第 2.2 节命题 1 的证明给出轮指数的正整数代表。系数双射将原文轮映射变为商域上的平移后取幂。",
+      "hypotheses": "n 为任意正偶数，Q 为任意 n 次不可约二元多项式，β 是商域内的任意元素，各轮共用同一 β。",
+      "reviewer": "site-review-9uqXgqj41GU7giShrw-YRt2NGnjivtZdcyBh7q-zqqM",
+      "scope": "完整覆盖第三版猜想 1 的正偶维复合。论文报告的有限范围用于解释猜想背景。奇维猜想 2 及定义 1 的性质 P1、P3 属于各自独立的范围。",
+      "source_statement": "Gravel、Panario、Thomson，Unicyclic strong permutations，arXiv:1809.03551v3，第 4.1 节猜想 1，印刷页及 PDF 第 12 页。猜想断言偶维的指定复合置换无全长循环。"
+    },
+    "dependencies": "依赖二元域多项式除法、不可约模构成的有限域、其乘法群的阶和有限置换的循环分解。轮的正指数与 2^n−1 互素，故每轮及整个复合都是置换。",
+    "domains": "n、k、j 是自然数，Q 属于二元域上的一元多项式环，β、x、y 属于其商域 AdjoinRoot Q。系数表示含恰好 n 个二元分量。",
+    "nonvacuity": "每个正次数均存在二元不可约多项式。维二可取 X²+X+1。商域有 2^n 个元素，共同扰动遍历整个商域。",
+    "preparer": "site-publication-3c9ed18b0c8a2bbd1ba72a4213a781cc5e72df41",
+    "reviewer": "site-review-9uqXgqj41GU7giShrw-YRt2NGnjivtZdcyBh7q-zqqM",
+    "source_sha256": "3b36ebe930207e5635e7bde71c0e65250a59bde489db88d317d059b91e5776f4",
+    "target_digest": "38dc8aa2b02b90be12f7d404dc15cb180fc591c2dcc958047af7a741e13857ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude Gravel",
+      "Daniel Panario",
+      "David Thomson"
+    ],
+    "locator": "§4.1, Conjecture 1, printed p. 12 (PDF p. 12).",
+    "path": "README.md",
+    "prior_credit": "Gravel, Panario and Thomson define the composition in §2.1 and state Conjecture 1 in §4.1 after reporting a finite search. The TrureTuring dossier at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 records a written proof for all parameters of the v3 conjecture.",
+    "revision": "3c9ed18b0c8a2bbd1ba72a4213a781cc5e72df41",
+    "sha256": "3b36ebe930207e5635e7bde71c0e65250a59bde489db88d317d059b91e5776f4"
+  },
+  "source_digest": "3b36ebe930207e5635e7bde71c0e65250a59bde489db88d317d059b91e5776f4",
+  "sources": {
+    "README.md": {
+      "sha256": "3b36ebe930207e5635e7bde71c0e65250a59bde489db88d317d059b91e5776f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Round k in the quotient presentation of the binary field. -/\nnoncomputable def GravelPanarioThomson.roundMap\n    (Q : Polynomial (ZMod 2)) (n : ℕ) (β : AdjoinRoot Q) (k : ℕ)\n    (x : AdjoinRoot Q) : AdjoinRoot Q :=\n  (x + β) ^ ((2 : ℕ) ^ n - (2 : ℕ) ^ k - 1)\n\n/-- Compose the first m rounds, with round zero applied first. -/\nnoncomputable def GravelPanarioThomson.composeRounds\n    (Q : Polynomial (ZMod 2)) (n : ℕ) (β : AdjoinRoot Q) (m : ℕ) :\n    AdjoinRoot Q → AdjoinRoot Q :=\n  Nat.rec (motive := fun _ => AdjoinRoot Q → AdjoinRoot Q)\n    (fun x => x)\n    (fun k previous x => GravelPanarioThomson.roundMap Q n β k (previous x))\n    m\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → Even n →\n    ∀ (Q : Polynomial (ZMod 2)), Irreducible Q → Q.natDegree = n →\n      ∀ (β : AdjoinRoot Q),\n        let s := GravelPanarioThomson.composeRounds Q n β n\n        ¬ ∃ x : AdjoinRoot Q, ∀ y : AdjoinRoot Q,\n          ∃ j : ℕ, j < (2 : ℕ) ^ n ∧\n            Nat.rec (motive := fun _ => AdjoinRoot Q) x (fun _ previous => s previous) j = y\n",
+    "state": "preparing",
+    "target_digest": "38dc8aa2b02b90be12f7d404dc15cb180fc591c2dcc958047af7a741e13857ad"
+  },
+  "target_id": "proposition"
+}
