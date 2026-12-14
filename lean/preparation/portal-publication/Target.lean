@@ -21,4 +21,5 @@ def wishpool_target_prop : Prop :=
       ∀ (β : AdjoinRoot Q),
         let s := GravelPanarioThomson.composeRounds Q n β n
         ¬ ∃ x : AdjoinRoot Q, ∀ y : AdjoinRoot Q,
-          ∃ j : ℕ, j < (2 : ℕ) ^ n ∧ Function.iterate s j x = y
+          ∃ j : ℕ, j < (2 : ℕ) ^ n ∧
+            Nat.rec (motive := fun _ => AdjoinRoot Q) x (fun _ previous => s previous) j = y
