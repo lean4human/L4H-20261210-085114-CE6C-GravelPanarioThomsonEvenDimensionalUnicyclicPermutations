@@ -33,11 +33,11 @@
         "locator": "§4.1, Conjecture 1, printed p. 12 (PDF p. 12).",
         "path": "README.md",
         "prior_credit": "Gravel, Panario and Thomson define the composition in §2.1 and state Conjecture 1 in §4.1 after reporting a finite search. The TrureTuring dossier at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 records a written proof for all parameters of the v3 conjecture.",
-        "revision": "865122cb2280a05b526e82be183f43cc51cc53a8",
-        "sha256": "ddee4f335f48fa35158356002428c2f22b8948aa9449e0fcb3a76d81553812f8"
+        "revision": "3c9ed18b0c8a2bbd1ba72a4213a781cc5e72df41",
+        "sha256": "3b36ebe930207e5635e7bde71c0e65250a59bde489db88d317d059b91e5776f4"
       },
       "state": "preparing",
-      "target_digest": "95ce2e64724e98614e72659dddd0527ecd0ff66cb5edaefa5327139a0213fd69"
+      "target_digest": "38dc8aa2b02b90be12f7d404dc15cb180fc591c2dcc958047af7a741e13857ad"
     }
   }
 }
